@@ -1,5 +1,11 @@
 (() => {
   const tr = {
+    "Toggle navigation menu":"فتح أو إغلاق القائمة",
+    "Primary navigation":"القائمة الرئيسية",
+    "YouTube video player":"مشغل فيديو يوتيوب",
+    "Play our song":"تشغيل الأغنية",
+    "Skip to content":"تخطي إلى المحتوى",
+    "memory book.":"كتاب الذكريات.",
     "little moments":"لحظات صغيرة","Scrapbook":"ألبوم الذكريات","Timeline":"حكايتنا","Surprises":"مفاجآت",
     "Our song · play":"أغنيتنا · تشغيل","Pause our song":"إيقاف الأغنية","A LITTLE WORLD MADE FOR YOU":"عالم صغير صُنع من أجلك",
     "Some people":"بعض الأشخاص","feel like":"يشبهون","sunshine.":"ضوء الشمس.",
@@ -42,22 +48,198 @@
     "SCRATCH HERE":"اكشفي هنا","Open sealed letter":"افتحي الرسالة المختومة","Previous page":"الصفحة السابقة","Next page":"الصفحة التالية",
     "Memory":"ذكرى","Draggable memory":"ذكرى قابلة للتحريك","Friendship memory":"ذكرى من صداقتنا"
   };
-  const norm=s=>s.replace(/\s+/g," ").trim();
-  const lookup=k=>{if(tr[k])return tr[k];if(k.startsWith("MEMORY CHAPTER "))return "فصل الذكريات "+k.slice(15);if(k.startsWith("OUR LITTLE MEMORY · "))return "ذكرى صغيرة لنا · "+k.split("·").pop().trim();if(k.startsWith("Friendship memory "))return "ذكرى من صداقتنا "+k.slice(18);if(k.startsWith("Memory "))return "ذكرى "+k.slice(7);return null;};
-  let lang="en";
-  function snapshot(root=document.body){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode())if(w.currentNode.__english===undefined)w.currentNode.__english=w.currentNode.nodeValue;}
-  function render(root=document.body){
-    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
-    nodes.forEach(n=>{const original=n.__english??n.nodeValue,key=norm(original);if(!key)return;const value=lang==="ar"?(lookup(key)||original):original;if(value!==n.nodeValue)n.nodeValue=value;});
-    const typed=document.getElementById("typedMessage");if(lang==="ar"&&typed&&typed.textContent)typed.textContent="شكرًا لأنكِ جزء من حكايتي. أتمنى أن تمنحك الحياة أيامًا هادئة وضحكات من القلب ومفاجآت جميلة وألف سبب للابتسام. أنتِ تستحقين كل ذلك. ♡";
-    root.querySelectorAll?.("*").forEach(el=>["aria-label","alt","title","placeholder"].forEach(a=>{if(!el.hasAttribute(a))return;const k="data-en-"+a; if(!el.hasAttribute(k))el.setAttribute(k,el.getAttribute(a));const original=el.getAttribute(k);el.setAttribute(a,lang==="ar"?(lookup(norm(original))||original):original);}));
+  const norm = value => value.replace(/\s+/g, " ").trim();
+  const recipient = window.GIFT_CONFIG?.recipient || {};
+  const recipientName = recipient.name || "Ahmed";
+  const recipientArabicName = recipient.arabicName || recipientName;
+  const recipientGender = recipient.gender || "male";
+  const originals = new WeakMap();
+  let lang = "en";
+
+  function genderizeArabic(value) {
+    if (recipientGender !== "male") return value;
+    return value
+      .replaceAll("افتحي", "افتح").replaceAll("استخدمي", "استخدم")
+      .replaceAll("قلّبي", "قلّب").replaceAll("اضغطي", "اضغط")
+      .replaceAll("اكشفي", "اكشف").replaceAll("حاولي", "حاول")
+      .replaceAll("استريحي", "استرح").replaceAll("خذي", "خذ")
+      .replaceAll("تحتاجين", "تحتاج").replaceAll("تشتاقين", "تشتاق")
+      .replaceAll("تشكّين", "تشك").replaceAll("تستحقين", "تستحق")
+      .replaceAll("تظنين", "تظن").replaceAll("تنسين", "تنسى")
+      .replaceAll("ضحكتكِ", "ضحكتك").replaceAll("أنكِ", "أنك")
+      .replaceAll("أنتِ", "أنت").replaceAll("عزيزتي", "عزيزي")
+      .replaceAll("محبوبة", "محبوب").replaceAll("غالية", "غالي")
+      .replaceAll("رائعة", "رائع").replaceAll("قادرة", "قادر")
+      .replaceAll("طيبة", "طيب");
   }
-  function apply(next){
-    lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=lang==="ar"?"إلى ثروت — عالم صغير من الذكريات ♡":"For Sarwat — a little world of memories ♡";document.body.classList.toggle("arabic-mode",lang==="ar");
-    snapshot();render();const b=document.getElementById("languageToggle");if(b){b.textContent=lang==="ar"?"English":"العربية";b.setAttribute("aria-label",lang==="ar"?"Switch to English":"التبديل إلى العربية");}
-    try{localStorage.setItem("sarwat-site-language",lang)}catch{}
-    const c=document.getElementById("scratchCanvas");if(c&&c.width){const x=c.getContext("2d"),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;x.save();x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation="source-over";const g=x.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,"#d9c9c5");g.addColorStop(.5,"#f5e8e2");g.addColorStop(1,"#cdb9b7");x.fillStyle=g;x.fillRect(0,0,r.width,r.height);x.fillStyle="#9c7f80";x.font="600 12px sans-serif";x.textAlign="center";x.fillText(lang==="ar"?"اكشفي هنا":"✧ SCRATCH HERE ✧",r.width/2,r.height/2+4);x.restore();}
+
+  function lookup(key) {
+    if (key === "Dear " + recipientName + ",") {
+      return (recipientGender === "female" ? "عزيزتي " : "عزيزي ") + recipientArabicName + "،";
+    }
+    if (key === "made for " + recipientName) return "صُنعت من أجل " + recipientArabicName;
+    if (tr[key]) return genderizeArabic(tr[key]);
+    if (key.startsWith("MEMORY CHAPTER ")) return "فصل الذكريات " + key.slice(15);
+    if (key.startsWith("OUR LITTLE MEMORY · ")) return "ذكرى صغيرة لنا · " + key.split("·").pop().trim();
+    if (key.startsWith("Friendship memory ")) return "ذكرى من صداقتنا " + key.slice(18);
+    if (key.startsWith("Memory ")) return "ذكرى " + key.slice(7);
+    return null;
   }
-  function boot(){const b=document.getElementById("languageToggle");if(!b)return;snapshot();b.addEventListener("click",()=>apply(lang==="en"?"ar":"en"));let saved="en";try{saved=localStorage.getItem("sarwat-site-language")||"en"}catch{}apply(saved==="ar"?"ar":"en");const observer=new MutationObserver(rs=>{if(rs.some(r=>r.type==="childList")){snapshot();render()}});observer.observe(document.body,{subtree:true,childList:true});}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+
+  function capture(root = document.body, force = false) {
+    if (root.nodeType === Node.ELEMENT_NODE && root.id === "typedMessage") return;
+    if (root.nodeType === Node.TEXT_NODE) {
+      if (root.parentElement?.id === "typedMessage") return;
+      if (force || !originals.has(root)) originals.set(root, root.nodeValue);
+      return;
+    }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement?.id === "typedMessage") continue;
+      if (force || !originals.has(node)) originals.set(node, node.nodeValue);
+    }
+  }
+
+  function render(root = document.body) {
+    if (root.nodeType === Node.ELEMENT_NODE && root.id === "typedMessage") return;
+    if (root.nodeType === Node.TEXT_NODE && root.parentElement?.id === "typedMessage") return;
+    const nodes = [];
+    if (root.nodeType === Node.TEXT_NODE) nodes.push(root);
+    else {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement?.id === "typedMessage") continue;
+        nodes.push(node);
+      }
+    }
+
+    nodes.forEach(node => {
+      const original = originals.has(node) ? originals.get(node) : node.nodeValue;
+      if (!original) return;
+      const translated = lang === "ar" ? (lookup(norm(original)) || original) : original;
+      if (node.nodeValue !== translated) node.nodeValue = translated;
+    });
+
+    const elements = root.nodeType === Node.ELEMENT_NODE
+      ? [root, ...root.querySelectorAll("*")]
+      : [];
+    elements.forEach(element => {
+      ["aria-label", "alt", "title", "placeholder"].forEach(attribute => {
+        if (!element.hasAttribute(attribute)) return;
+        const sourceAttribute = "data-en-" + attribute;
+        if (!element.hasAttribute(sourceAttribute)) {
+          element.setAttribute(sourceAttribute, element.getAttribute(attribute));
+        }
+        const original = element.getAttribute(sourceAttribute);
+        const translated = lang === "ar" ? (lookup(norm(original)) || original) : original;
+        element.setAttribute(attribute, translated);
+      });
+    });
+  }
+
+  function refresh(root = document.body) {
+    capture(root, true);
+    render(root);
+  }
+
+  function apply(next) {
+    lang = next === "ar" ? "ar" : "en";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("arabic-mode", lang === "ar");
+    document.title = lang === "ar"
+      ? "إلى " + recipientArabicName + " — عالم صغير من الذكريات ♡"
+      : "For " + recipientName + " — a little world of memories ♡";
+
+    capture();
+    render();
+
+    ["musicToggle", "vinylToggle"].forEach(id => {
+      const playerButton = document.getElementById(id);
+      if (!playerButton) return;
+      const sourceLabel = playerButton.getAttribute("data-en-aria-label") || "Play our song";
+      const translatedLabel = lang === "ar" ? (lookup(norm(sourceLabel)) || sourceLabel) : sourceLabel;
+      playerButton.setAttribute("aria-label", translatedLabel);
+    });
+
+    const youtubeFrame = document.querySelector("#youtubeAudio iframe");
+    if (youtubeFrame) {
+      youtubeFrame.setAttribute(
+        "title",
+        lang === "ar" ? lookup("YouTube video player") : "YouTube video player"
+      );
+    }
+
+    window.GiftTypewriter?.restart();
+
+    const button = document.getElementById("languageToggle");
+    if (button) {
+      button.textContent = lang === "ar" ? "English" : "العربية";
+      const languageActionLabel = lang === "ar" ? "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629" : "Switch to Arabic";
+      button.setAttribute("aria-label", languageActionLabel);
+      button.setAttribute("aria-pressed", String(lang === "ar"));
+    }
+
+    try { localStorage.setItem("sarwat-site-language", lang); } catch {}
+
+    const scratch = document.getElementById("scratchCanvas");
+    if (scratch && scratch.width) {
+      const context = scratch.getContext("2d");
+      const rect = scratch.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      context.save();
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.globalCompositeOperation = "source-over";
+      const gradient = context.createLinearGradient(0, 0, rect.width, rect.height);
+      gradient.addColorStop(0, "#d9c9c5");
+      gradient.addColorStop(.5, "#f5e8e2");
+      gradient.addColorStop(1, "#cdb9b7");
+      context.fillStyle = gradient;
+      context.fillRect(0, 0, rect.width, rect.height);
+      context.fillStyle = "#9c7f80";
+      context.font = "600 12px sans-serif";
+      context.textAlign = "center";
+      context.fillText(lang === "ar" ? "اكشفي هنا" : "✧ SCRATCH HERE ✧", rect.width / 2, rect.height / 2 + 4);
+      context.restore();
+    }
+  }
+
+  function boot() {
+    const button = document.getElementById("languageToggle");
+    if (!button) return;
+
+    capture();
+    button.addEventListener("click", () => apply(lang === "en" ? "ar" : "en"));
+
+    let savedLanguage = "en";
+    try { savedLanguage = localStorage.getItem("sarwat-site-language") || "en"; } catch {}
+    apply(savedLanguage);
+
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
+            capture(node);
+            render(node);
+          }
+        });
+      });
+    });
+    observer.observe(document.body, { subtree: true, childList: true });
+  }
+
+  window.GiftI18n = {
+    get language() { return lang; },
+    translate: key => lang === "ar" ? (lookup(norm(key)) || key) : key,
+    setLanguage: apply,
+    refresh,
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
 })();
