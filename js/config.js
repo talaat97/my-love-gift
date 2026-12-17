@@ -1,7 +1,7 @@
 /* Central gift configuration. Change these values to personalize the website. */
 window.GIFT_CONFIG = {
-  recipient: { name: "Ahmed", arabicName: "أحمد", gender: "male" }, // Update all three values when changing recipient
-  friendshipStartDate: "2024-05-12",
+  recipient: { name: "Rowan", arabicName: "\u0631\u0648\u0627\u0646", gender: "female" }, // Update all three values when changing recipient
+  friendshipStartDate: "2024-03-05",
   media: {
     photoDirectory: "assets/photos/",
     heroPhoto: "", // Optional exact filename from photos.json; empty uses the first photo
