@@ -23,7 +23,7 @@
     "THE GOOD DAYS":"الأيام الجميلة","More memories, more laughs":"ذكريات أكثر وضحكات أكثر","The spontaneous plans, the silly jokes, and the moments that became our favorites.":"الخطط العفوية والنكات البسيطة واللحظات التي أصبحت من المفضلة لدينا.",
     "STILL TO COME":"والأجمل قادم","The next chapter":"الفصل القادم","There are so many more places to see and memories waiting to happen.":"ما زال أمامنا الكثير من الأماكن واللحظات الجميلة التي تنتظر أن نعيشها.",
     "LITTLE MOVING MEMORIES":"ذكريات تتحرك","Press play,":"اضغطي تشغيل،","remember.":"وتذكّري.","Photos freeze a moment. Videos let us visit it again.":"الصور تحتفظ باللحظة، أما الفيديوهات فتعيدنا لنعيشها من جديد.",
-    "SINCE THE DAY THIS FRIENDSHIP BEGAN":"منذ بداية صداقتنا","Our friendship,":"صداقتنا،","so far.":"حتى الآن.","A little counter for all the time, laughs, and memories since May 12, 2024.":"عداد صغير لكل الأيام والضحكات والذكريات منذ ١٢ مايو ٢٠٢٤.",
+    "SINCE THE DAY THIS FRIENDSHIP BEGAN":"منذ بداية صداقتنا","Our friendship,":"صداقتنا،","so far.":"حتى الآن.","A little counter for all the time, laughs, and memories since March 5, 2024.":"عداد صغير لكل الأيام والضحكات والذكريات منذ ٥ مارس ٢٠٢٤.",
     "days of friendship":"يومًا من الصداقة","years":"سنة","months":"شهر","days":"يوم",
     "A FEW LITTLE SURPRISES":"بعض المفاجآت الصغيرة","Because one surprise":"لأن مفاجأة واحدة","is":"لا","never enough.":"تكفي أبدًا.",
     "A SECRET MESSAGE":"رسالة سرية","Scratch to reveal":"اكشفي الرسالة","There's something hiding underneath...":"هناك شيء مخبأ بالأسفل...",

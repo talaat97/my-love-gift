@@ -1,5 +1,5 @@
 ﻿// Personalize these two values when the real details are ready.
-const FRIENDSHIP_START_DATE = window.GIFT_CONFIG?.friendshipStartDate || '2024-05-12';
+const FRIENDSHIP_START_DATE = window.GIFT_CONFIG?.friendshipStartDate || '2024-03-05';
 const PLACES = []; // { name: 'Cafe name', detail: 'Our first coffee', x: 35, y: 48, future: false }
 const VIDEO_FILES = window.GIFT_CONFIG?.media?.videos || [];
 const captions=['A moment worth keeping ♡','One for the memory book','The little things ✿','A favorite kind of day','Us, being us ♡','A memory to keep close'];
@@ -46,7 +46,7 @@ function renderTimeline(){
   content.append(label,title,desc,gallery); item.append(dot,content); host.append(item);
  });
 }
-// Live friendship duration, using the supplied date (12 May 2024).
+// Live friendship duration, using the configured start date.
 function updateFriendshipCounter(){
  const start=new Date(FRIENDSHIP_START_DATE+'T00:00:00'); const now=new Date();
  if(Number.isNaN(start.getTime()))return;
