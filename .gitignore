@@ -1,0 +1,8 @@
+﻿/chrome-qa-profile/
+/chrome-temp-profile/
+/chrome-*-profile/
+/chrome-err.txt
+/chrome-out.txt
+/.netlify/
+/.DS_Store
+/Thumbs.db
