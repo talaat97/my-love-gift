@@ -70,3 +70,16 @@ The top-level `:root` block in `styles.css` is the shared design-token source. I
 ### Accessibility foundation
 
 The page includes a keyboard skip link, a labeled primary navigation, visible keyboard focus styles, reduced-motion handling and semantic section landmarks. New interactive controls should keep accessible names and visible focus states.
+
+## Deploy to Netlify
+
+The Netlify build creates a clean `dist/` folder containing only the website files and required media. Internal planning documents, local backups, screenshots and browser QA profiles are not published.
+
+1. Push the `v-4` branch to `talaat97/sarwat_gift`.
+2. In Netlify, choose **Add new site → Import an existing project** and connect that GitHub repository.
+3. Select branch `v-4`.
+4. Use the settings below (also defined in `netlify.toml`):
+   - Build command: `bash scripts/build-netlify.sh`
+   - Publish directory: `dist`
+   - Environment variables: none
+5. Deploy the site.
