@@ -36,7 +36,7 @@ These are existing capabilities to audit and preserve, not features to remove or
 5. Add polished, purposeful motion while respecting reduced-motion preferences.
 6. Preserve recipient-name, image, text, date and other content customization.
 7. Ensure Arabic translation and RTL layout are complete and visually correct.
-8. Keep the site lightweight, easy to run locally, and easy to maintain.
+8. Keep the site lightweight, easy to run locally, easy to maintain, and deployable directly to Netlify as static files.
 9. Avoid regressions in music, navigation, scrapbook, timeline, letters and surprises.
 
 ## 3. Non-goals and constraints
@@ -46,7 +46,7 @@ These are existing capabilities to audit and preserve, not features to remove or
 - Do not delete existing sections or interactions without explicit approval.
 - Do not overwrite or discard uncommitted user changes.
 - Do not replace, rename or remove personal photos, videos or music without approval.
-- Do not introduce a backend, database, authentication or build pipeline for this redesign.
+- Keep this project as a static gift website hosted on Netlify. Do not introduce a backend, database, API, server-side runtime, authentication, admin dashboard, CMS or build pipeline.
 - Do not promise forced autoplay with sound: modern browsers commonly block audible autoplay until the visitor interacts. Attempt playback gracefully, retain a clear play control, and never make the experience unusable when autoplay is blocked.
 - Keep dependencies limited to capabilities that materially improve the result.
 
@@ -163,7 +163,7 @@ Do not build an admin dashboard or CMS unless separately requested.
 
 **Deliverable:** Reliable customization workflow and updated documentation.
 
-### Phase 6 — QA, performance and release readiness
+### Phase 6 — QA, performance and Netlify release readiness
 
 Functional regression checklist:
 - All navigation links reach the correct sections.
@@ -183,8 +183,13 @@ Quality checks:
 - Image dimensions, lazy loading where appropriate, and avoidance of unnecessary layout shifts.
 - Reasonable initial load and no unnecessary large dependencies.
 - Verify local run instructions from a clean browser session.
+- Verify the static site deploys to Netlify without a build command or publish-directory mismatch.
+- Configure the Netlify site to publish the repository root (where index.html lives).
+- Verify all local image, video, audio, CSS and JavaScript paths work on the deployed HTTPS URL.
+- Confirm the site has no runtime dependency on a local development server, database, API or secret environment variable.
+- Add only the minimal Netlify configuration/headers if a demonstrated need exists; do not add infrastructure speculatively.
 
-**Deliverable:** QA report, known-issues list and implementation summary.
+**Deliverable:** QA report, known-issues list, implementation summary and a verified static Netlify deployment path.
 
 ## 7. Acceptance criteria
 
@@ -201,7 +206,8 @@ The redesign is complete only when all of the following are true:
 - [ ] Music controls remain usable when browser autoplay is blocked.
 - [ ] No new console errors, broken asset paths or broken navigation.
 - [ ] Existing user assets and unrelated changes remain untouched.
-- [ ] README includes setup, run and personalization instructions.
+- [ ] README includes setup, run, personalization and Netlify deployment instructions.
+- [ ] Netlify serves the static site from the repository root over HTTPS with all media assets loading.
 - [ ] Final changes are reviewed and summarized before commit or push.
 
 ## 8. Risks and mitigations
@@ -246,4 +252,6 @@ Keep commits focused. Do not commit, push, merge or deploy without the user's ap
 
 ---
 
-**Current state:** Planning document only. No application source files, assets, dependencies, Git branches or commits are changed by creating this plan.
+**Architecture decision (2026-12-17):** This is a static, personal gift website. Netlify is the only intended hosting platform. Content is maintained in the existing local configuration and static assets. No database, backend, API, authentication, admin portal, CMS, serverless functions or build pipeline is in scope. Deploy the repository root directly; add Netlify configuration only when required by an observed hosting need.
+
+**Current state:** This document guides the existing static frontend redesign and Netlify release. Application source, assets, dependencies and Git history are not changed by this documentation update.

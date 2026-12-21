@@ -3,7 +3,7 @@
 **Source plan:** `UI_REDESIGN_PLAN.md`  
 **Project root:** `D:\freelance-flutter-projects\sarwat_gift`  
 **Implementation branch:** `feature/gift-website-ui-redesign` (created from the current HEAD)  
-**Tracker status:** Active - Phases 0 and 1 complete; major Phase 2 editorial visual pass implemented; responsive and interaction QA still pending.
+**Tracker status:** Active - static-site scope confirmed for Netlify; Phases 0 and 1 complete; major Phase 2 editorial visual pass implemented; responsive, interaction and deployment QA still pending.
 
 ## How to use this tracker
 
@@ -190,7 +190,7 @@ Complete each section incrementally and verify it on desktop and mobile.
 - [ ] Update README with exact setup and run instructions.
 - [ ] Update README with exact recipient-name customization steps.
 - [ ] Update README with exact photo/video/music customization steps.
-- [ ] Confirm no admin dashboard, CMS or backend was introduced unintentionally.
+- [x] Confirm the project remains a static HTML/CSS/vanilla-JavaScript gift website with no backend, database, authentication, admin dashboard or CMS in scope.
 
 **Phase 5 deliverable:** Verified customization workflow and clear documentation.
 
@@ -229,6 +229,12 @@ Complete each section incrementally and verify it on desktop and mobile.
 - [ ] Run mobile/responsive smoke test.
 - [ ] Run real-device smoke test where available.
 - [ ] Verify local run instructions from a clean browser session.
+- [ ] Confirm Netlify publishes the repository root containing index.html.
+- [ ] Confirm no build command or framework build output directory is required.
+- [ ] Verify the deployed HTTPS site loads all CSS, JavaScript, photos, videos and audio assets.
+- [ ] Verify the deployed site works without any local server, database, API or secret environment variables.
+- [ ] Add minimal netlify.toml or _headers only if deployment testing demonstrates a concrete need.
+- [ ] Record the Netlify deployment URL and final publish settings after deployment.
 - [ ] Write QA report and list any remaining known issues.
 - [ ] Summarize changed files and behavior.
 - [ ] Present final changes for user review.
@@ -288,3 +294,15 @@ These are proposals only. Create commits only after reviewing the diff and recei
 - Corrected the friendship-date copy mismatch discovered during the Phase 2 verification pass: the visible English description and Arabic translation now state March 5, 2024, matching `js/config.js`; corrected the JavaScript fallback date and stale comment as well.
 - Before these edits, all six JavaScript files passed `node --check`, `photos.json` parsed successfully, `git diff --check` passed, and the local homepage returned HTTP 200. These checks need to be rerun after the date-copy edits.
 - Browser screenshot / interactive verification remains pending; a headless Chrome attempt did not complete, so no visual or interaction acceptance is claimed.
+
+## Architecture and deployment scope update — 2026-12-17
+
+- [x] Confirm the product is a personal digital gift website, not a data-driven web application.
+- [x] Confirm static hosting on Netlify as the only deployment target.
+- [x] Keep the existing HTML, CSS and vanilla JavaScript architecture; no framework migration or build step.
+- [x] Keep recipient details, timeline, translations and media references in the existing project files (js/config.js, photos.json and static assets).
+- [x] Explicitly remove backend/database/API/authentication/admin-dashboard/CMS work from the project scope.
+- [ ] Verify Netlify root-directory publishing and the deployed site’s asset paths.
+- [ ] Update README.md with Netlify deployment steps and the no-backend architecture.
+
+**Decision:** Netlify serves the static project directly from the repository root. No database, backend service, API, authentication, serverless function, admin portal, CMS, or build pipeline is required. The owner changes content in the project files and redeploys.

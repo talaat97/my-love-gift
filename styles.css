@@ -1194,3 +1194,10 @@ footer span { color: #e7a087; }
   .arabic-mode .hero, .arabic-mode .hero-copy { text-align: center; }
   .arabic-mode .hero-sub { margin-inline: auto; }
 }
+
+/* Give the moving memories more room on smaller screens. */
+@media (max-width: 600px) {
+  .video-card video {
+    aspect-ratio: 4 / 5;
+  }
+}

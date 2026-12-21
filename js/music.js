@@ -13,6 +13,7 @@
 
   function updateUI(playing) {
     isPlaying = playing;
+    if (playing) document.removeEventListener("click", resumeAfterFirstInteraction);
     musicButton.classList.toggle("playing", playing);
     vinylButton.classList.toggle("playing", playing);
     musicButton.querySelector(".vinyl-mini").textContent = playing ? "♫" : "♪";
@@ -51,6 +52,16 @@
     if (isPlaying) pause();
     else play();
   }
+
+  // Browsers may block audible autoplay until the visitor interacts with the page.
+  // Retry on the first ordinary page interaction, not only when the music control is clicked.
+  function resumeAfterFirstInteraction(event) {
+    document.removeEventListener("click", resumeAfterFirstInteraction);
+    if (event.target.closest?.("#musicToggle, #vinylToggle")) return;
+    if (!isPlaying) play();
+  }
+
+  document.addEventListener("click", resumeAfterFirstInteraction);
 
   musicButton.addEventListener("click", toggle);
   vinylButton.addEventListener("click", toggle);
