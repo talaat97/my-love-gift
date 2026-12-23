@@ -1,85 +1,63 @@
-# Sarwat Gift Website
+# My Love Gift — reusable website template
 
-A static HTML, CSS and JavaScript gift website.
+A shared static HTML/CSS/JavaScript template for creating personalized gift websites. Each recipient has an isolated configuration and media folder, and each enabled gift is published to its own GitHub Pages repository.
 
-## Personalize the recipient
+## Architecture
 
-Edit `js/config.js`:
+- Shared website code stays at the repository root.
+- Recipient content and media live under `gifts/<gift-id>/`.
+- `scripts/build-gift.mjs` builds only the selected recipient into `dist/`.
+- `scripts/list-gifts.mjs` discovers enabled gifts for deployment.
+- `.github/workflows/deploy-gifts.yml` publishes each enabled build to its configured target repository.
+- The original `v-4` Pages workflow is retained separately until the new sites are verified.
 
-```js
-recipient: {
-  name: "Ahmed",
-  arabicName: "أحمد",
-  gender: "male"
-}
-```
+## Current gifts
 
-When changing the recipient, update all three values:
-- `name`: name shown in English.
-- `arabicName`: name shown in Arabic.
-- `gender`: `male` or `female`, used for Arabic wording.
+| Gift ID | Display name | Target repository | Status |
+|---|---|---|---|
+| `rawan` | Rowan / روان | `talaat97/rawan-gift` | Enabled; migrated from the existing website |
+| `sama` | Sama / سما | `talaat97/sama-gift` | Starter config only; disabled until her content is added |
 
-## Change photos
+See [gifts/README.md](gifts/README.md) for the full configuration guide.
 
-Edit `photos.json` and add/remove image filenames. Put the image files in `assets/photos/`.
-To choose a specific hero image, set `media.heroPhoto` in `js/config.js` to a filename already listed in `photos.json`. Leave it empty to use the first photo.
+## Build and preview locally
 
-## Change music
-
-In `js/config.js`, either:
-- Set `media.music.audioSrc` to a local audio file such as `assets/music/our-song.mp3`, or
-- Set `media.music.youtubeVideoId` to the YouTube video ID.
-
-The site attempts autoplay on load. Browsers may block autoplay with sound; use the visible music button to start playback after opening the page.
-
-## Run locally
-
-From the project directory:
+Run these commands from the repository root:
 
 ```powershell
-python -m http.server 5500
+node scripts/build-gift.mjs rawan
+python -m http.server 5500 --directory dist
 ```
 
-Open http://localhost:5500.
+Open http://localhost:5500. The build validates the selected gift's configuration and referenced media before generating the website.
 
-## Localization
+## Personalizing a gift
 
-The language button switches the whole page between English and Arabic, updates text direction (LTR/RTL), and remembers the selected language in local storage.
+Edit only that recipient's `gifts/<gift-id>/config.json` and media folders:
 
+- Recipient name, Arabic name, and gender.
+- Relationship start date.
+- Ordered photos and optional hero photo.
+- Videos and local audio / YouTube music.
+- Custom English and Arabic copy.
 
-## Frontend structure
+Never put one recipient's personal photos or videos in another recipient's folder.
 
-The website intentionally stays on static HTML, CSS and vanilla JavaScript. No framework or build step is required.
+## Automatic deployment
 
-| File | Responsibility |
-|---|---|
-| `index.html` | Page sections, semantic structure, navigation and script loading order |
-| `styles.css` | Visual design, responsive layouts, RTL overrides, design tokens and interaction states |
-| `script.js` | Photo loading, scrapbook pages, draggable photo pile, timeline, videos, letters, scratch card, counter and visual effects |
-| `js/config.js` | Recipient details, friendship date, media paths and closing message |
-| `js/personalization.js` | Applies the configured recipient name to the page |
-| `js/music.js` | Local audio / YouTube playback and player controls |
-| `js/navigation.js` | Accessible responsive navigation menu, Escape handling and close-on-navigation behavior |
-| `localization.js` | English/Arabic translations, saved language preference and RTL direction |
-| `photos.json` | Ordered list of photo filenames loaded from `assets/photos/` |
+The gift deployment workflow runs on pushes to `v-4` and publishes every enabled gift. It can also be run manually for one gift ID or for `all`.
 
-### Design tokens
+One-time setup:
 
-The top-level `:root` block in `styles.css` is the shared design-token source. It defines the existing color and font palette plus reusable surface, spacing, radius, shadow and motion values. Prefer these variables when styling new components so the page remains visually consistent.
+1. Create each target repository (for example, `rawan-gift` and `sama-gift`). The target repositories should be public when using GitHub Pages on the current Free plan.
+2. Create a fine-grained personal access token restricted to the target gift repositories, with **Contents: Read and write** permission.
+3. In this template repository, add the token under **Settings → Secrets and variables → Actions** with the name `GIFTS_DEPLOY_TOKEN`.
+4. Set a gift's `enabled` value to `true` only after its config and media are complete.
+5. Run the **Deploy Gift Websites** workflow for that gift, or merge the approved changes into `v-4` to deploy all enabled gifts. The first successful run creates the target repository's `gh-pages` branch.
+6. After that branch exists, open the target repository's **Settings → Pages**, choose **Deploy from a branch**, select `gh-pages` and the root folder, then save.
 
-### Accessibility foundation
+Do not try to select `gh-pages` in Pages settings before the first deployment creates it. Never commit deployment tokens or other credentials.
 
-The page includes a keyboard skip link, a labeled primary navigation, visible keyboard focus styles, reduced-motion handling and semantic section landmarks. New interactive controls should keep accessible names and visible focus states.
+## Safe release workflow
 
-## Deploy to Netlify
-
-The Netlify build creates a clean `dist/` folder containing only the website files and required media. Internal planning documents, local backups, screenshots and browser QA profiles are not published.
-
-1. Push the `v-4` branch to `talaat97/sarwat_gift`.
-2. In Netlify, choose **Add new site → Import an existing project** and connect that GitHub repository.
-3. Select branch `v-4`.
-4. Use the settings below (also defined in `netlify.toml`):
-   - Build command: `bash scripts/build-netlify.sh`
-   - Publish directory: `dist`
-   - Environment variables: none
-5. Deploy the site.
+Work on a feature branch, build and preview each gift independently, inspect the output to ensure it contains only that recipient's media, then merge into `v-4` only after approval. The existing production deployment remains untouched while changes stay on the feature branch.

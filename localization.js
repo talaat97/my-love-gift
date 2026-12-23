@@ -54,6 +54,11 @@
   const recipientArabicName = recipient.arabicName || recipientName;
   const recipientGender = recipient.gender || "male";
   const originals = new WeakMap();
+  const languageStorageKey = "my-love-gift-language-" + String(window.GIFT_CONFIG?.id || recipientName).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+  const isGiftContent = node => {
+    const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    return Boolean(element?.closest?.("[data-gift-content]"));
+  };
   let lang = "en";
 
   function genderizeArabic(value) {
@@ -87,9 +92,9 @@
   }
 
   function capture(root = document.body, force = false) {
-    if (root.nodeType === Node.ELEMENT_NODE && root.id === "typedMessage") return;
+    if (isGiftContent(root) || (root.nodeType === Node.ELEMENT_NODE && root.id === "typedMessage")) return;
     if (root.nodeType === Node.TEXT_NODE) {
-      if (root.parentElement?.id === "typedMessage") return;
+      if (root.parentElement?.id === "typedMessage" || isGiftContent(root)) return;
       if (force || !originals.has(root)) originals.set(root, root.nodeValue);
       return;
     }
@@ -102,8 +107,8 @@
   }
 
   function render(root = document.body) {
-    if (root.nodeType === Node.ELEMENT_NODE && root.id === "typedMessage") return;
-    if (root.nodeType === Node.TEXT_NODE && root.parentElement?.id === "typedMessage") return;
+    if (isGiftContent(root) || (root.nodeType === Node.ELEMENT_NODE && root.id === "typedMessage")) return;
+    if (root.nodeType === Node.TEXT_NODE && (root.parentElement?.id === "typedMessage" || isGiftContent(root))) return;
     const nodes = [];
     if (root.nodeType === Node.TEXT_NODE) nodes.push(root);
     else {
@@ -155,6 +160,7 @@
 
     capture();
     render();
+    window.dispatchEvent(new CustomEvent("gift:languagechange", { detail: { language: lang } }));
 
     ["musicToggle", "vinylToggle"].forEach(id => {
       const playerButton = document.getElementById(id);
@@ -182,7 +188,7 @@
       button.setAttribute("aria-pressed", String(lang === "ar"));
     }
 
-    try { localStorage.setItem("sarwat-site-language", lang); } catch {}
+    try { localStorage.setItem(languageStorageKey, lang); } catch {}
 
     const scratch = document.getElementById("scratchCanvas");
     if (scratch && scratch.width) {
@@ -214,7 +220,7 @@
     button.addEventListener("click", () => apply(lang === "en" ? "ar" : "en"));
 
     let savedLanguage = "en";
-    try { savedLanguage = localStorage.getItem("sarwat-site-language") || "en"; } catch {}
+    try { savedLanguage = localStorage.getItem(languageStorageKey) || "en"; } catch {}
     apply(savedLanguage);
 
     const observer = new MutationObserver(records => {

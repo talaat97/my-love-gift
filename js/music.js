@@ -7,13 +7,13 @@
   let audio = null;
   let player = null;
   let playerReady = false;
+  let playRequested = false;
   let isPlaying = false;
 
   if (!musicButton || !vinylButton || !host) return;
 
   function updateUI(playing) {
     isPlaying = playing;
-    if (playing) document.removeEventListener("click", resumeAfterFirstInteraction);
     musicButton.classList.toggle("playing", playing);
     vinylButton.classList.toggle("playing", playing);
     musicButton.querySelector(".vinyl-mini").textContent = playing ? "♫" : "♪";
@@ -37,6 +37,7 @@
       return;
     }
     if (playerReady && player) player.playVideo();
+    else if (config.youtubeVideoId) playRequested = true;
   }
 
   function pause() {
@@ -53,15 +54,8 @@
     else play();
   }
 
-  // Browsers may block audible autoplay until the visitor interacts with the page.
-  // Retry on the first ordinary page interaction, not only when the music control is clicked.
-  function resumeAfterFirstInteraction(event) {
-    document.removeEventListener("click", resumeAfterFirstInteraction);
-    if (event.target.closest?.("#musicToggle, #vinylToggle")) return;
-    if (!isPlaying) play();
-  }
-
-  document.addEventListener("click", resumeAfterFirstInteraction);
+  // Music is intentionally user-initiated. Never start playback from page load
+  // or from unrelated page interactions; only the visible music controls call toggle().
 
   musicButton.addEventListener("click", toggle);
   vinylButton.addEventListener("click", toggle);
@@ -77,8 +71,8 @@
       updateUI(false);
       console.warn("Background audio could not be loaded:", config.audioSrc);
     });
-    // Audible autoplay is attempted; browsers may require a user gesture.
-    play();
+    // Do not autoplay. Playback starts only when the visitor presses a music control.
+    updateUI(false);
     return;
   }
 
@@ -97,7 +91,7 @@
       height: "200",
       videoId: config.youtubeVideoId,
       playerVars: {
-        autoplay: 1, controls: 0, loop: 1,
+        autoplay: 0, controls: 0, loop: 1,
         playlist: config.youtubeVideoId, playsinline: 1, rel: 0,
       },
       events: {
@@ -108,8 +102,11 @@
             "title",
             window.GiftI18n?.translate("YouTube video player") || "YouTube video player"
           );
-          // Attempt audible autoplay. If blocked, the visible play button retries after a user gesture.
-          event.target.playVideo();
+          // Honor a press made while the YouTube player was still loading, but never autoplay.
+          if (playRequested) {
+            playRequested = false;
+            event.target.playVideo();
+          }
         },
         onStateChange: event => {
           if (event.data === YT.PlayerState.PLAYING) updateUI(true);

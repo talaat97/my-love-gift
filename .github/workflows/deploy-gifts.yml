@@ -1,0 +1,55 @@
+name: Deploy Gift Websites
+
+on:
+  push:
+    branches:
+      - v-4
+  workflow_dispatch:
+    inputs:
+      gift_id:
+        description: Gift ID to deploy, or "all"
+        required: false
+        default: all
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - name: Checkout template repository
+        uses: actions/checkout@v4
+      - name: Discover enabled gifts
+        id: list
+        env:
+          GIFT_ID: ${{ inputs.gift_id || 'all' }}
+        run: echo "matrix=$(node scripts/list-gifts.mjs "$GIFT_ID")" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: discover
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.discover.outputs.matrix) }}
+    concurrency:
+      group: deploy-gift-${{ matrix.id }}
+      cancel-in-progress: true
+    steps:
+      - name: Checkout template repository
+        uses: actions/checkout@v4
+
+      - name: Build selected gift
+        run: node scripts/build-gift.mjs "${{ matrix.id }}"
+
+      - name: Publish to the recipient's repository
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.GIFTS_DEPLOY_TOKEN }}
+          external_repository: ${{ matrix.repository }}
+          publish_branch: ${{ matrix.branch }}
+          publish_dir: ./dist
+          commit_message: "deploy(${{ matrix.id }}): update gift website"
