@@ -1,0 +1,69 @@
+{
+  "id": "rawan",
+  "enabled": true,
+  "deployment": {
+    "branch": "gh-pages",
+    "repository": "talaat97/rawan-gift"
+  },
+  "recipient": {
+    "name": "Rowan",
+    "gender": "female",
+    "arabicName": "روان"
+  },
+  "friendshipStartDate": "2024-03-05",
+  "media": {
+    "heroPhoto": "",
+    "music": {
+      "youtubeVideoId": "CCRxEbi75iE",
+      "audioSrc": ""
+    },
+    "photos": [
+      "WhatsApp Image 2026-12-07 at 9.29.13 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.14 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.18 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.30 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.46 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.46 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.47 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.48 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.53 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.54 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.54 PM (2).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.54 PM (3).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.54 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.55 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.56 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.56 PM (2).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.56 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.57 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.57 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.58 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.59 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.29.59 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.00 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.01 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.02 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.02 PM (2).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.02 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.03 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.04 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.04 PM (2).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.04 PM (3).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.04 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.05 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.05 PM (2).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.05 PM.jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.06 PM (1).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.06 PM (2).jpeg",
+      "WhatsApp Image 2026-12-07 at 9.30.06 PM.jpeg"
+    ],
+    "videos": [
+      "WhatsApp Video 2026-12-07 at 9.29.53 PM.mp4",
+      "WhatsApp Video 2026-12-07 at 9.30.03 PM.mp4"
+    ]
+  },
+  "messages": {
+    "closingNote": "Thank you for being part of my story. May life bring you soft days, loud laughs, beautiful surprises, and a thousand reasons to smile. You deserve all of it. ♡"
+  },
+  "content": {}
+}

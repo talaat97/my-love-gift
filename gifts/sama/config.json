@@ -1,0 +1,26 @@
+﻿{
+    "id": "sama",
+    "enabled": false,
+    "deployment": {
+        "branch": "gh-pages",
+        "repository": "talaat97/sama-gift"
+    },
+    "recipient": {
+        "name": "Sama",
+        "gender": "female",
+        "arabicName": "سما"
+    },
+    "friendshipStartDate": "",
+    "media": {
+        "heroPhoto": "",
+        "music": {
+            "youtubeVideoId": "",
+            "audioSrc": ""
+        },
+        "photos": [],
+        "videos": []
+    },
+    "messages": {
+        "closingNote": ""
+    }
+}
