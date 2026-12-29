@@ -1,6 +1,6 @@
-﻿{
+{
     "id": "sama",
-    "enabled": false,
+    "enabled": true,
     "deployment": {
         "branch": "gh-pages",
         "repository": "talaat97/sama-gift"
@@ -10,17 +10,236 @@
         "gender": "female",
         "arabicName": "سما"
     },
-    "friendshipStartDate": "",
+    "friendshipStartDate": "2024-09-01",
     "media": {
-        "heroPhoto": "",
+        "heroPhoto": "WhatsApp Image 2026-12-24 at 4.11.35 PM (1).jpeg",
         "music": {
-            "youtubeVideoId": "",
-            "audioSrc": ""
+            "youtubeVideoId": "CCRxEbi75iE",
+            "audioFile": ""
         },
-        "photos": [],
-        "videos": []
+        "photos": [
+            "WhatsApp Image 2026-12-24 at 4.12.43 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.18 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.18 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.18 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.19 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.19 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.20 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.24 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.35 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.35 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.35 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.36 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.36 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.36 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.37 PM (6).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.38 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.38 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.38 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.38 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.39 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.39 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.39 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.39 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.32 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.34 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.35 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.36 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.36 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.37 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.37 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.37 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.37 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.38 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.38 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.38 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.39 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.39 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.39 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.44 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.47 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.47 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.47 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.47 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.49 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.14 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.14 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.15 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.41 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.41 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.41 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.41 PM (6).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.42 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.42 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.43 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.44 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.44 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.44 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.44 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.44 PM (6).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.44 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.19 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.20 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.20 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.21 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.21 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.24 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.35 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.36 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.36 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.36 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.37 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.37 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.37 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.37 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.37 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.37 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.38 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.38 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.38 PM (6).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.10.39 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.34 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.35 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.35 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.37 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.37 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.39 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.39 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.48 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.48 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.48 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.49 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.13 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.13 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.14 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.18 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.41 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.41 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.41 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.42 PM (1).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.42 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.42 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.42 PM (6).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.43 PM (2).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.44 PM (4).jpeg"
+        ],
+        "videoCallMemories": [
+            "WhatsApp Image 2026-12-24 at 4.11.49 PM (3).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.49 PM (4).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.49 PM (5).jpeg",
+            "WhatsApp Image 2026-12-24 at 4.12.40 PM.jpeg",
+            "WhatsApp Image 2026-12-24 at 4.11.47 PM (3).jpeg"
+        ],
+        "videos": [
+            "WhatsApp Video 2026-12-24 at 4.10.23 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.10.24 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.10.32 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.10.35 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.10.35 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.10.36 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.10.36 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.10.37 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.38 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.38 PM (2).mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.38 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.39 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.43 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.44 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.47 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.48 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.48 PM (2).mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.48 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.49 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.11.49 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.18 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.18 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.40 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.41 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.42 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.42 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.43 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.43 PM (2).mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.43 PM.mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.44 PM (1).mp4",
+            "WhatsApp Video 2026-12-24 at 4.12.44 PM.mp4"
+        ]
     },
     "messages": {
-        "closingNote": ""
+        "closingNote": {
+            "en": "If I could leave one small thing beside you for every kind of day, it would be a little light for the hours that feel heavy. May the world be gentle with your heart, may laughter find you when you least expect it, and may you never forget that your presence makes ordinary days feel quietly extraordinary. You are not just part of these memories, Sama; you are one of the reasons they are worth keeping. ♡",
+            "ar": "لو كان بإيدي أسيبلك حاجة صغيرة جنبك في كل يوم، كنت هسيبلك نور يهوّن أي ساعة تقيلة. يا رب الدنيا ترفق بقلبك، والضحكة تلاقيكي من غير ميعاد، وتفضلي فاكرة إن وجودك بيخلّي الأيام العادية ليها معنى مختلف. إنتِ مش مجرد جزء من الذكريات يا سما؛ إنتِ من الأسباب اللي بتخلّيها تستاهل تتعاش وتفضل في القلب. ♡"
+        },
+        "openWhen": [
+            {
+                "icon": "☁",
+                "title": {
+                    "en": "Open when you miss me",
+                    "ar": "افتحيها لما أكون وحشتك"
+                },
+                "body": {
+                    "en": "If today feels a little too quiet, borrow a happy moment from our memories. Somewhere between all those ordinary days, we made something worth smiling about. Until the next hello, consider this a hug folded into a few words. ♡",
+                    "ar": "لو أنا وحشتك، فإنتِ كمان وحشاني. وحتى لو كل واحد فينا مشغول في يومه، ده مش بيغيّر مكانتك عندي. افتحي صورة من صورنا وافتكري ضحكتنا والوقت الحلو اللي بنقضيه سوا. ولحد ما نتكلم، اعتبري ده حضن صغير على قد الكلام. ♡"
+                }
+            },
+            {
+                "icon": "☕",
+                "title": {
+                    "en": "Open after a long day",
+                    "ar": "افتحيها بعد يوم طويل ومتعب"
+                },
+                "body": {
+                    "en": "You do not have to be strong every minute, and you do not have to finish everything today. Put the day down for a while. Rest that busy mind, be kind to yourself, and let tomorrow wait its turn. You have done enough. ♡",
+                    "ar": "عارف إن في أيام بتبقى تقيلة، وكل حاجة فيها بتيجي فوق بعضها. بس اسمعيني: مش لازم تخلّصي كل حاجة النهارده، ومش لازم تبقي قوية طول الوقت. خدي نفس، واهدي شوية، واعملي حاجة بتحبيها. اللي متلحقش النهارده يستنى لبكرة عادي. إنتِ عملتي اللي عليكي، وكفاية عليكي كده النهارده. ♡"
+                }
+            },
+            {
+                "icon": "✦",
+                "title": {
+                    "en": "Open when you need a smile",
+                    "ar": "افتحيها لما تكوني محتاجة تضحكي"
+                },
+                "body": {
+                    "en": "A tiny reminder: your laugh has a way of making the room feel lighter. I hope something unexpectedly lovely finds you today—your favourite song, a silly little moment, or a reason to laugh until your cheeks hurt. ♡",
+                    "ar": "لو محتاجة تبتسمي شوية، فدي مهمتي أفكّرك إن ضحكتك من الحاجات اللي بتحلّي أي قعدة. يا رب يومك يخبّيلك حاجة حلوة من غير ترتيب؛ أغنية بتحبيها، موقف يضحّكك، أو حتى هزار سخيف يخلّيكي تضحكي من قلبك. وممنوع تكمّلي قراية من غير ابتسامة صغيرة كده. ♡"
+                }
+            },
+            {
+                "icon": "♡",
+                "title": {
+                    "en": "Open when you doubt yourself",
+                    "ar": "افتحيها لما تنسي إنتِ قد إيه شاطرة"
+                },
+                "body": {
+                    "en": "On the days you cannot see your own light, let this note hold the mirror for you: you are thoughtful, capable, and more resilient than you give yourself credit for. You do not need to become someone else to be remarkable. Keep being you. ♡",
+                    "ar": "عارف إن ساعات الواحد بيبقى قاسي على نفسه، وينسى هو عمل إيه وعدّى بإيه. فحابب أفكّرك بحاجة: إنتِ شاطرة، وقادرة، وفيكي حاجات حلوة أكتر بكتير من اللي بتشوفيه في نفسك. مش لازم تكوني مثالية، ولا تثبتي لأي حد إنك قدّها. خديها واحدة واحدة، وافتكري إني مؤمن بيكي وبقدرتك. ♡"
+                }
+            }
+        ]
+    },
+    "content": {
+        "heroSubtitle": {
+            "en": "A little collection of the moments, smiles, and details that make our friendship special. Every picture holds a memory worth keeping.",
+            "ar": "مجموعة صغيرة من اللحظات والضحكات والتفاصيل اللي بتخلّي صداقتنا مميزة. كل صورة وراها ذكرى تستاهل تفضل معانا."
+        },
+        "introBody": {
+            "en": "Some friendships make ordinary days feel special. This little space gathers the photos, videos, and tiny details I never want to forget. Thank you for being part of so many memories, Sama.",
+            "ar": "في صداقات بتخلّي الأيام العادية مميزة. المكان الصغير ده جمع الصور والفيديوهات والتفاصيل اللي مش عايز أنساها. شكرًا إنك جزء من ذكريات كتير يا سما."
+        },
+        "introSignature": {
+            "en": "To more memories, always. ♡",
+            "ar": "لذكريات أكتر دايمًا. ♡"
+        },
+        "friendshipDescription": {
+            "en": "Counting from September 1, 2024 — the day our story began.",
+            "ar": "بنحسب من يوم ١ سبتمبر ٢٠٢٤ — اليوم اللي بدأت فيه حكايتنا."
+        },
+        "scratchMessage": {
+            "en": "Some people turn the simplest moments into memories you want to keep. You have that lovely kind of presence. ♡",
+            "ar": "في ناس وجودها بيحوّل أبسط اللحظات لذكريات بنحب نحتفظ بيها. وإنتِ من الناس اللي وجودهم بيعمل كده. ♡"
+        },
+        "envelopeMessage": {
+            "en": "Some people make a memory feel warmer just by being in it. I hope these little moments remind you how much joy your presence brings. And because one surprise is never enough… a little gift from SHEIN is on its way to you. It has not arrived yet, so consider this your tiny preview until it does. ♡",
+            "ar": "في ناس وجودهم لوحده بيخلّي الذكرى أدفى وأحلى. أتمنى اللحظات دي تفكّرك قد إيه وجودك بيضيف فرحة للتفاصيل الصغيرة. وعشان مفاجأة واحدة عمرها ما تكفي… فيه هدية صغيرة من SHEIN في السكة ليكي. لسه موصلتش، فاعتبري دي لمحة صغيرة لحد ما توصلك. ♡"
+        }
     }
 }

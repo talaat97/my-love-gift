@@ -67,6 +67,7 @@ const videoRoot = path.join(giftRoot, "videos");
 const musicRoot = path.join(giftRoot, "music");
 const photos = config.media.photos;
 const videos = config.media.videos || [];
+const videoCallMemories = config.media.videoCallMemories || [];
 const music = config.media.music || {};
 
 for (const file of photos) {
@@ -74,6 +75,9 @@ for (const file of photos) {
 }
 for (const file of videos) {
   await requireFile(safeFile(videoRoot, file, "video path"), "video");
+}
+for (const file of videoCallMemories) {
+  await requireFile(safeFile(photoRoot, file, "video-call photo path"), "video-call photo");
 }
 if (config.media.heroPhoto && !photos.includes(config.media.heroPhoto)) {
   fail("media.heroPhoto must be empty or match an entry in media.photos.");
@@ -108,6 +112,9 @@ for (const file of photos) {
 for (const file of videos) {
   await fs.copyFile(safeFile(videoRoot, file, "video path"), path.join(dist, "assets", "videos", path.basename(file)));
 }
+for (const file of videoCallMemories) {
+  await fs.copyFile(safeFile(photoRoot, file, "video-call photo path"), path.join(dist, "assets", "photos", path.basename(file)));
+}
 
 let audioSrc = "";
 if (music.audioFile) {
@@ -127,6 +134,7 @@ const runtimeConfig = {
       youtubeVideoId: music.youtubeVideoId || "",
     },
     videos: videos.map(file => path.basename(file)),
+    videoCallMemories: videoCallMemories.map(file => path.basename(file)),
   },
   messages: config.messages || {},
   content: config.content || {},

@@ -4,6 +4,14 @@
   const vinylButton = document.getElementById("vinylToggle");
   const label = document.getElementById("musicLabel");
   const host = document.getElementById("youtubeAudio");
+  // If this gift has no configured song, hide the controls instead of showing
+  // a dead 'play' button. Playback is always user-initiated when music exists.
+  const hasMusic = Boolean(config.audioSrc || config.youtubeVideoId);
+  if (!hasMusic) {
+    if (musicButton) musicButton.style.display = "none";
+    if (vinylButton) vinylButton.style.display = "none";
+    return;
+  }
   let audio = null;
   let player = null;
   let playerReady = false;
